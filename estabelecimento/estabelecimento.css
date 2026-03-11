@@ -1,0 +1,210 @@
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Inter',sans-serif;
+}
+
+body{
+background:#0f0f0f;
+color:white;
+}
+
+.dashboard{
+width:100%;
+min-height:100vh;
+display:flex;
+flex-direction:column;
+}
+
+/* HEADER */
+
+.topbar{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:20px 40px;
+background:#151515;
+border-bottom:1px solid #222;
+}
+
+.store-profile{
+display:flex;
+align-items:center;
+gap:15px;
+}
+
+.store-img img{
+width:55px;
+height:55px;
+border-radius:12px;
+object-fit:cover;
+}
+
+.store-info h3{
+font-size:18px;
+}
+
+.store-info span{
+font-size:13px;
+opacity:.6;
+}
+
+/* SALDO */
+
+.saldo-card{
+background:#111;
+padding:12px 20px;
+border-radius:10px;
+text-align:center;
+}
+
+.saldo-card span{
+font-size:12px;
+opacity:.6;
+}
+
+.saldo-card h2{
+color:#31f031;
+}
+
+/* STATUS */
+
+.status-box{
+display:flex;
+align-items:center;
+gap:10px;
+}
+
+/* SWITCH */
+
+.switch{
+position:relative;
+display:inline-block;
+width:50px;
+height:24px;
+}
+
+.switch input{
+display:none;
+}
+
+.slider{
+position:absolute;
+cursor:pointer;
+background:#444;
+border-radius:50px;
+top:0;
+left:0;
+right:0;
+bottom:0;
+transition:.3s;
+}
+
+.slider:before{
+content:"";
+position:absolute;
+height:18px;
+width:18px;
+left:3px;
+bottom:3px;
+background:white;
+border-radius:50%;
+transition:.3s;
+}
+
+input:checked + .slider{
+background:#31f031;
+}
+
+input:checked + .slider:before{
+transform:translateX(26px);
+}
+
+/* MAIN */
+
+.content{
+padding:40px;
+display:flex;
+flex-direction:column;
+gap:30px;
+}
+
+/* CARD CHAMAR */
+
+.call-card{
+background:#151515;
+padding:30px;
+border-radius:15px;
+text-align:center;
+}
+
+.btn-call{
+margin-top:20px;
+background:#31f031;
+color:black;
+border:none;
+padding:14px 30px;
+border-radius:10px;
+font-weight:600;
+cursor:pointer;
+transition:.2s;
+}
+
+.btn-call:hover{
+transform:scale(1.05);
+}
+
+/* FORM */
+
+.form-card{
+background:#151515;
+padding:30px;
+border-radius:15px;
+}
+
+.form-grid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:15px;
+margin-top:20px;
+}
+
+.form-grid input,
+.form-grid select{
+padding:12px;
+background:#111;
+border:none;
+border-radius:8px;
+color:white;
+}
+
+.btn-confirm{
+margin-top:20px;
+background:#31f031;
+border:none;
+padding:14px;
+border-radius:10px;
+font-weight:600;
+cursor:pointer;
+}
+
+/* HISTÓRICO */
+
+.history-card{
+background:#151515;
+padding:25px;
+border-radius:15px;
+}
+
+.empty-msg{
+opacity:.5;
+padding:20px;
+text-align:center;
+}
+
+/* HIDDEN */
+
+.hidden{
+display:none;
+}

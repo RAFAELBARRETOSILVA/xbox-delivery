@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>X-BOX | Painel Operacional</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/chat.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="admin-layout">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <img src="../assets/images/logo.png" class="logo-admin" onerror="this.src='https://via.placeholder.com/50/31f031/000?text=R'">
+                <span>BARRETO SA</span>
+            </div>
+            <nav class="sidebar-nav" id="rep-menu-dinamico"></nav>
+        </aside>
+
+        <main class="main-content">
+            <header class="top-bar">
+                <div class="menu-toggle" onclick="toggleSidebar()">☰</div>
+                <h1 id="page-title">Painel Operacional</h1>
+                
+                <div class="admin-profile">
+                    <span>Rep: <b id="rep-nome-display">Carregando...</b></span>
+                </div>
+            </header>
+
+            <section id="content-area" class="content-area"></section>
+        </main>
+    </div>
+
+    <div id="chat-wrapper" class="chat-minimized">
+        <div class="chat-header" onclick="toggleChat()">
+            <div class="chat-status-dot"></div>
+            <span>💬 CENTRAL DE APOIO</span>
+            <span class="chat-toggle-icon">▲</span>
+        </div>
+        <div id="chat-content">
+            <div id="chat-messages"></div>
+            <div class="chat-input-area">
+                <input type="text" id="chat-input" placeholder="Mensagem..." autocomplete="off">
+                <button onclick="enviarMensagem()">OK</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="representante.js"></script>
+    <script src="../js/chat_universal.js"></script>
+</body>
+</html>

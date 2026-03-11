@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>X-BOX | Login Representante</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        body { display: flex; align-items: center; justify-content: center; height: 100vh; background: #000; margin: 0; font-family: 'Inter', sans-serif; }
+        .login-card { 
+            width: 90%; max-width: 400px; padding: 40px; 
+            background: #080808; border: 1px solid #1a1a1a; border-radius: 4px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+        .login-card h1 { color: #31f031; font-size: 16px; margin-bottom: 30px; text-align: center; letter-spacing: 2px; text-transform: uppercase; font-weight: 900; }
+        .input-group { margin-bottom: 20px; }
+        .input-group label { display: block; font-size: 10px; color: #666; text-transform: uppercase; margin-bottom: 8px; font-weight: 700; }
+        .input-group input { 
+            width: 100%; padding: 15px; background: #000; border: 1px solid #222; 
+            color: #fff; border-radius: 2px; outline: none; box-sizing: border-box;
+            transition: border-color 0.3s;
+        }
+        .input-group input:focus { border-color: #31f031; }
+        .btn-login { 
+            width: 100%; padding: 15px; background: #31f031; color: #000; 
+            font-weight: 900; border: none; cursor: pointer; text-transform: uppercase; 
+            transition: opacity 0.3s;
+        }
+        .btn-login:hover { opacity: 0.8; }
+        .footer-tag { text-align: center; font-size: 9px; color: #333; margin-top: 20px; letter-spacing: 1px; }
+    </style>
+</head>
+<body>
+    <div class="login-card">
+        <h1>ACESSO REPRESENTANTE</h1>
+        <div class="input-group">
+            <label for="rep-email">E-mail Operacional</label>
+            <input type="email" id="rep-email" placeholder="nome@barretosa.com" spellcheck="false">
+        </div>
+        <div class="input-group">
+            <label for="rep-pass">Senha de Acesso</label>
+            <input type="password" id="rep-pass" placeholder="******">
+        </div>
+        <button class="btn-login" id="btn-entrar" onclick="autenticarRep()">ENTRAR NO SISTEMA</button>
+        <p class="footer-tag">BARRETO SA - OPERATIONAL SECURITY</p>
+    </div>
+
+    <script src="auth_rep.js"></script>
+</body>
+</html>

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>X-BOX ADMIN | Acesso Restrito</title>
+    <link rel="stylesheet" href="adm.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div id="main-wrapper">
+        <section class="screen">
+            <div class="auth-container">
+                <img src="images/foto centro.png" alt="Logo" class="main-logo" onerror="this.src='https://via.placeholder.com/100/31f031/000?text=X'">
+                
+                <h1 class="brand-name">X-BOX ADMIN</h1>
+                
+                <div class="auth-card">
+                    <p class="card-subtitle">ÁREA RESTRITA BARRETO SA</p>
+                    
+                    <div class="input-group">
+                        <label for="adm-email">E-mail do Administrador</label>
+                        <input type="email" id="adm-email" placeholder="admin@barretosa.com" spellcheck="false" autocomplete="on">
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="adm-pass">Chave de Acesso</label>
+                        <div class="password-wrapper">
+                            <input type="password" id="adm-pass" placeholder="••••••••">
+                            <span class="toggle-password" onclick="togglePasswordVisibility('adm-pass', this)" style="cursor: pointer;">👁️</span>
+                        </div>
+                    </div>
+                    
+                    <button class="btn btn-primary" id="login-btn" onclick="handleAdmLogin()">ACESSAR PAINEL</button>
+                </div>
+                
+                <p class="footer-tag">BARRETO SA - SECURITY PROTOCOL</p>
+            </div>
+        </section>
+    </div>
+
+    <script src="adm.js"></script>
+</body>
+</html>

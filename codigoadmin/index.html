@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>X-BOX ADMIN | Barreto SA</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/chat.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="admin-layout">
+        <aside id="sidebar" class="sidebar">
+            <div class="sidebar-header">
+                <img src="assets/images/logo.png" class="logo-admin" onerror="this.src='https://via.placeholder.com/50/31f031/000?text=X'">
+                <span>BARRETO SA</span>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <div class="nav-item active" id="nav-home" onclick="loadTab('home')">📊 Visão Geral</div>
+                <div class="nav-item" id="nav-cadastro" onclick="loadTab('cadastro')">📝 Cadastro Geral</div>
+                <div class="nav-item" id="nav-aprovacoes" onclick="loadTab('aprovacoes')">👤 Aprovar Motoboys</div>
+                <div class="nav-item" id="nav-financeiro" onclick="loadTab('financeiro')">💰 Gestão de Saques</div>
+                <div class="nav-item" id="nav-lojas" onclick="loadTab('lojas')">🏬 Lojas Parceiras</div>
+                <div class="nav-item" id="nav-chat" onclick="loadTab('chat')">💬 Chat Central</div>
+                
+                <div class="nav-item logout" onclick="logoutAdmin()">🚪 Sair do Painel</div>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            <header class="top-bar">
+                <div class="menu-toggle" onclick="toggleSidebar()">☰</div>
+                <h1 id="page-title">Visão Geral</h1>
+                
+                <div class="live-indicators">
+                    <div class="indicator badge-lojas">
+                        <span class="dot online"></span>
+                        <small id="count-lojas">Lojas: 0</small>
+                    </div>
+                    <div class="indicator badge-motas">
+                        <span class="dot online"></span>
+                        <small id="count-motas">Motas: 0</small>
+                    </div>
+                </div>
+
+                <div class="admin-profile">
+                    <span class="ola-user">Olá, <b class="user-name">Rafael</b></span>
+                </div>
+            </header>
+
+            <section id="content-area" class="content-area"></section>
+        </main>
+    </div>
+
+    <div id="chat-wrapper" class="chat-minimized">
+        <div class="chat-header" onclick="toggleChat()">
+            <div class="chat-status-dot"></div>
+            <span>💬 CENTRAL</span>
+            <span class="chat-toggle-icon">▲</span>
+        </div>
+        <div id="chat-content">
+            <div id="chat-messages"></div>
+            <div class="chat-input-area">
+                <input type="text" id="chat-input" placeholder="Mensagem rápida..." autocomplete="off">
+                <button onclick="enviarMensagem()">ENVIAR</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="adm/adm.js"></script>
+    <script src="js/chat_universal.js"></script>
+    <script src="js/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Loja | Barreto SA</title>
+    <link rel="stylesheet" href="loginest.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div id="main-wrapper">
+    <section class="auth-screen">
+        <div class="auth-container">
+            <div class="profile-preview-wrapper">
+                <div class="profile-avatar-lg">
+                    <img src="../../images/default-store.png" 
+                         id="login-store-img" 
+                         onerror="this.src='https://via.placeholder.com/100/111/31f031?text=LOJA'">
+                </div>
+            </div>
+
+            <h1 class="brand-title">X-BOX ESTABELECIMENTOS</h1>
+
+            <div class="auth-card">
+                <p class="welcome-msg">Controle Logístico de Unidade</p>
+
+                <div class="input-group">
+                    <label for="est-email">E-mail da Unidade</label>
+                    <input type="email" 
+                           id="est-email" 
+                           placeholder="loja@barretosa.com" 
+                           autocomplete="on" 
+                           spellcheck="false">
+                </div>
+
+                <div class="input-group">
+                    <label for="est-pass">Chave de Acesso</label>
+                    <div class="pass-wrapper">
+                        <input type="password" 
+                               id="est-pass" 
+                               placeholder="••••••••" 
+                               autocomplete="current-password">
+                        <button type="button" 
+                                class="toggle-eye" 
+                                onclick="togglePass()" 
+                                style="cursor: pointer;">👁️</button>
+                    </div>
+                </div>
+
+                <button type="button" 
+                        class="btn-login" 
+                        id="btn-entrar"
+                        onclick="handleEstLogin()">ENTRAR NO SISTEMA</button>
+            </div>
+
+            <p class="footer-info">BARRETO SA - SECURITY PROTOCOL</p>
+        </div>
+    </section>
+</div>
+
+<script src="loginest.js"></script>
+</body>
+</html>

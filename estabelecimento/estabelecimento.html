@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Barreto SA • Painel do Estabelecimento</title>
+    <link rel="stylesheet" href="estabelecimento.css">
+    <link rel="stylesheet" href="codigoadmin/css/chat.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="dashboard">
+        <header class="topbar">
+            <div class="store-profile">
+                <div class="store-img">
+                    <img src="images/default-store.png" id="dash-store-img" onerror="this.src='https://via.placeholder.com/50/111/31f031?text=LOJA'">
+                </div>
+                <div class="store-info">
+                    <h3 id="nome-fantasia">Carregando...</h3>
+                    <span>Estabelecimento Parceiro</span>
+                </div>
+            </div>
+
+            <div class="top-actions">
+                <div class="saldo-card">
+                    <span>Saldo disponível</span>
+                    <h2 id="saldo-loja">R$ 0,00</h2>
+                </div>
+                <div class="status-box">
+                    <span id="label-status">Offline</span>
+                    <label class="switch">
+                        <input type="checkbox" id="toggle-online" onclick="toggleOperacao()">
+                        <span class="slider"></span>
+                    </label>
+                </div>
+                <button class="logout" onclick="logoutLoja()">Sair</button>
+            </div>
+        </header>
+
+        <main class="content">
+            <section class="action-area">
+                <div class="call-card">
+                    <h2>Solicitar Entregador</h2>
+                    <p>Solicite um motoboy para realizar a entrega do pedido.</p>
+                    <button class="btn-call" id="btn-abrir-pedido" onclick="abrirChamada()">🚀 Chamar Motoboy</button>
+                </div>
+            </section>
+
+            <section id="painel-chamada" class="form-card hidden">
+                <h3>Dados da Entrega</h3>
+                <div class="form-grid">
+                    <input type="text" id="ent-cliente" placeholder="Nome do Cliente">
+                    <input type="text" id="ent-cep" placeholder="CEP">
+                    <input type="text" id="ent-bairro" placeholder="Bairro">
+                    <input type="text" id="ent-end" placeholder="Rua e Número">
+                    <input type="text" id="ent-cidade" placeholder="Cidade">
+                    <select id="ent-tipo">
+                        <option value="casa">Casa</option>
+                        <option value="apto">Apartamento</option>
+                    </select>
+                    <input type="number" id="ent-valor" placeholder="Valor da Entrega">
+                </div>
+                <button class="btn-confirm" onclick="enviarPedido()">Enviar para Frota</button>
+            </section>
+
+            <section class="history-card">
+                <div class="card-header">
+                    <h3>Entregas em Andamento</h3>
+                </div>
+                <div id="status-pedidos" class="orders">
+                    <p class="empty-msg">Nenhuma entrega ativa no momento.</p>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <div id="chat-wrapper" class="chat-minimized">
+        <div class="chat-header" onclick="toggleChat()">
+            <div class="chat-status-dot"></div>
+            <span>💬 SUPORTE BARRETO SA</span>
+            <span class="chat-toggle-icon">▲</span>
+        </div>
+        <div id="chat-content">
+            <div id="chat-messages"></div>
+            <div class="chat-input-area">
+                <input type="text" id="chat-input" placeholder="Dúvidas sobre a entrega..." autocomplete="off">
+                <button onclick="enviarMensagem()">ENVIAR</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="login/loginest.js"></script>
+    <script src="estabelecimento.js"></script>
+    <script src="codigoadmin/js/chat_universal.js"></script>
+</body>
+</html>

@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>X-BOX DELIVERY | Entregador</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="../codigoadmin/css/chat.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div id="main-wrapper">
+        
+        <section id="screen-login" class="screen active">
+            <div class="auth-container">
+                <img src="images/foto centro.png" alt="Logo" class="main-logo" onerror="this.src='https://via.placeholder.com/100/31f031/000?text=X'">
+                <h1 class="brand-name">X-BOX DELIVERY</h1>
+                
+                <div class="auth-card">
+                    <div class="input-group">
+                        <label for="login-email">E-mail</label>
+                        <input type="email" id="login-email" placeholder="motoboy@email.com" spellcheck="false">
+                    </div>
+                    
+                    <div class="input-group password-wrapper">
+                        <label for="login-pass">Senha</label>
+                        <input type="password" id="login-pass" placeholder="******">
+                        <span class="toggle-password" onclick="togglePasswordVisibility('login-pass', this)" style="cursor:pointer;">👁️</span>
+                    </div>
+                    
+                    <button class="btn btn-primary" onclick="handleLogin()">ENTRAR</button>
+                    <p class="auth-link">Não tem conta? <span onclick="showScreen('screen-register')" style="color:var(--primary); font-weight:bold; cursor:pointer;">Cadastre-se</span></p>
+                </div>
+            </div>
+        </section>
+
+        <section id="screen-register" class="screen">
+            <div class="auth-container">
+                <h1 class="brand-name">CADASTRO DE ELITE</h1>
+                <div class="auth-card">
+                    <div class="input-group">
+                        <label>Nome Completo</label>
+                        <input type="text" id="reg-nome" placeholder="Seu nome">
+                    </div>
+                    <div class="input-group">
+                        <label>Modelo do Veículo</label>
+                        <input type="text" id="reg-veiculo" placeholder="Ex: Honda CG 160">
+                    </div>
+                    <div class="input-group">
+                        <label>Placa</label>
+                        <input type="text" id="reg-placa" placeholder="ABC-1234">
+                    </div>
+                    <div class="input-group">
+                        <label>E-mail</label>
+                        <input type="email" id="reg-email" placeholder="seu@email.com">
+                    </div>
+                    <div class="input-group password-wrapper">
+                        <label>Senha</label>
+                        <input type="password" id="reg-pass" placeholder="Crie uma senha">
+                        <span class="toggle-password" onclick="togglePasswordVisibility('reg-pass', this)" style="cursor:pointer;">👁️</span>
+                    </div>
+                    <button class="btn btn-green" onclick="handleRegister()">SOLICITAR ACESSO</button>
+                    <p class="auth-link" onclick="showScreen('screen-login')" style="cursor:pointer;">Voltar ao login</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="screen-dash" class="screen">
+            <div class="bg-logo-watermark"></div>
+
+            <header class="dash-header">
+                <div class="menu-trigger" onclick="toggleMenu()">☰</div>
+                <img src="images/foto centro.png" class="mini-logo" alt="X" onerror="this.style.display='none'">
+                <div class="status-container">
+                    <div id="status-toggle" class="btn-status off" onclick="toggleOnline()">OFF</div>
+                    <div class="balance-container">
+                        <span class="bal-label">CARTEIRA</span>
+                        <span class="bal-value" id="saldo-mota">R$ 0,00</span>
+                    </div>
+                </div>
+            </header>
+
+            <nav id="side-menu" class="side-menu">
+                <div class="menu-header">
+                    <img src="images/perfil.jpg" id="perfil-img-mota" class="profile-pic" onerror="this.src='https://via.placeholder.com/60/white/000?text=R'">
+                    <p class="user-name" id="nome-exibicao-mota">Carregando...</p>
+                </div>
+                <ul class="menu-list">
+                    <li onclick="loadTab('disponiveis')">📦 Entregas disponíveis</li>
+                    <li onclick="loadTab('concluidas')">✅ Histórico de ganhos</li>
+                    <li onclick="toggleChat()">💬 Suporte Barreto SA</li>
+                    <li onclick="loadTab('saque')">🏧 Solicitar saque PIX</li>
+                    <li class="menu-exit" onclick="efetuarLogout()">🚪 Sair do App</li>
+                </ul>
+            </nav>
+
+            <main id="dash-content" class="dash-main"></main>
+
+            <div id="chat-wrapper" class="chat-minimized">
+                <div class="chat-header" onclick="toggleChat()">
+                    <div class="chat-status-dot"></div>
+                    <span>💬 SUPORTE CENTRAL</span>
+                    <span class="chat-toggle-icon">▲</span>
+                </div>
+                <div id="chat-content">
+                    <div id="chat-messages"></div>
+                    <div class="chat-input-area">
+                        <input type="text" id="chat-input" placeholder="Digite sua dúvida..." autocomplete="off">
+                        <button onclick="enviarMensagem()">OK</button>
+                    </div>
+                </div>
+            </div>
+
+            <footer id="footer-exit">
+                <button class="btn-exit-bottom" onclick="efetuarLogout()">DESCONECTAR</button>
+            </footer>
+        </section>
+
+    </div>
+
+    <script src="js/script.js"></script>
+    <script src="../codigoadmin/js/chat_universal.js"></script>
+</body>
+</html>

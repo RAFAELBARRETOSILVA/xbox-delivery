@@ -1,0 +1,179 @@
+/* DESIGN ADMINISTRATIVO - BARRETO SA | V3 */
+:root {
+    --bg-main: #050505;
+    --bg-side: #000000;
+    --card: #080808;
+    --primary: #31f031;
+    --danger: #ff4444;
+    --border: #1a1a1a;
+    --text: #ffffff;
+    --glow: rgba(49, 240, 49, 0.1);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+body { background: var(--bg-main); color: var(--text); height: 100vh; overflow: hidden; }
+
+.admin-layout { display: flex; height: 100vh; }
+
+/* --- SIDEBAR --- */
+.sidebar {
+    width: 260px; 
+    background: var(--bg-side); 
+    border-right: 1px solid var(--border);
+    display: flex; 
+    flex-direction: column; 
+    transition: 0.3s;
+    z-index: 100;
+}
+
+.sidebar-header { 
+    padding: 30px; 
+    display: flex; 
+    align-items: center; 
+    gap: 12px; 
+    font-weight: 900; 
+    letter-spacing: 2px; 
+    color: var(--primary);
+    text-transform: uppercase;
+    font-size: 14px;
+}
+
+.logo-admin { 
+    width: 35px; 
+    border: 1px solid var(--primary);
+    padding: 2px;
+    border-radius: 4px;
+}
+
+.sidebar-nav { flex: 1; padding: 15px; }
+
+.nav-item { 
+    padding: 14px 18px; 
+    border-radius: 4px; 
+    cursor: pointer; 
+    margin-bottom: 8px; 
+    transition: 0.3s; 
+    color: #555; 
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.nav-item:hover, .nav-item.active { 
+    background: #0a0a0a; 
+    color: var(--primary); 
+    box-shadow: inset 0 0 10px var(--glow);
+}
+
+.logout { color: var(--danger) !important; margin-top: 50px; border-top: 1px solid var(--border); padding-top: 25px; }
+
+/* --- TOP BAR --- */
+.main-content { flex: 1; display: flex; flex-direction: column; overflow-y: auto; }
+.top-bar { 
+    height: 70px; padding: 0 30px; border-bottom: 1px solid var(--border); 
+    display: flex; align-items: center; justify-content: space-between; background: var(--bg-side);
+    position: sticky; top: 0; z-index: 90;
+}
+
+.live-indicators { display: flex; gap: 20px; }
+.indicator { display: flex; align-items: center; gap: 8px; background: #0a0a0a; padding: 5px 12px; border-radius: 4px; border: 1px solid var(--border); }
+.dot { width: 8px; height: 8px; border-radius: 50%; }
+.dot.online { background: var(--primary); box-shadow: 0 0 8px var(--primary); }
+
+/* --- CENTRAL DE CADASTRO (NEW) --- */
+.cadastro-tabs-menu { display: flex; gap: 10px; margin-bottom: 25px; }
+
+.form-grid-admin {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+}
+
+.form-grid-admin h3 {
+    grid-column: span 2;
+    font-size: 11px;
+    color: var(--primary);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+}
+
+.form-grid-admin input, .form-grid-admin select {
+    background: #000;
+    border: 1px solid var(--border);
+    padding: 14px;
+    color: #fff;
+    font-size: 13px;
+    border-radius: 4px;
+}
+
+.form-grid-admin input:focus { border-color: var(--primary); outline: none; box-shadow: 0 0 10px var(--glow); }
+
+/* --- PERMISSÕES REPRESENTANTE --- */
+.permission-box {
+    grid-column: span 2;
+    background: #0a0a0a;
+    padding: 20px;
+    border: 1px solid var(--border);
+    margin-top: 10px;
+}
+
+.permission-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+    font-size: 12px;
+    color: #ccc;
+    cursor: pointer;
+}
+
+.permission-item input { width: 16px; height: 16px; accent-color: var(--primary); }
+
+/* --- ÁREA DE CONTEÚDO E CARDS --- */
+.content-area { padding: 40px; max-width: 1200px; margin: 0 auto; width: 100%; }
+
+.stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 25px; margin-bottom: 40px; }
+
+.stat-card { 
+    background: var(--card); padding: 30px; border-radius: 4px; 
+    border: 1px solid var(--border); position: relative;
+}
+
+.stat-card::before { content: ''; position: absolute; top: 0; left: 0; width: 3px; height: 100%; background: var(--primary); }
+
+.stat-card h3 { font-size: 10px; color: #444; text-transform: uppercase; letter-spacing: 2px; }
+.stat-card p { font-size: 32px; font-weight: 900; color: #fff; }
+
+/* --- TABELAS --- */
+.table-container { background: var(--card); border-radius: 4px; border: 1px solid var(--border); overflow: hidden; }
+table { width: 100%; border-collapse: collapse; }
+th { background: #0a0a0a; padding: 18px 25px; font-size: 11px; color: #444; text-transform: uppercase; text-align: left; }
+td { padding: 18px 25px; border-bottom: 1px solid var(--border); font-size: 13px; color: #ccc; }
+tr:hover td { background: rgba(255,255,255,0.02); }
+
+/* --- BOTÕES --- */
+.btn-action { 
+    padding: 12px 20px; border-radius: 2px; cursor: pointer; 
+    font-weight: 800; font-size: 10px; text-transform: uppercase; transition: 0.3s;
+}
+
+.btn-approve { border: 1px solid var(--primary); background: transparent; color: var(--primary); }
+.btn-approve:hover { background: var(--primary); color: #000; box-shadow: 0 0 15px var(--glow); }
+
+.btn-reject { border: 1px solid var(--danger); background: transparent; color: var(--danger); }
+.btn-reject:hover { background: var(--danger); color: #fff; }
+
+/* --- SCROLLBAR --- */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: #000; }
+::-webkit-scrollbar-thumb { background: #1a1a1a; border-radius: 10px; }
+::-webkit-scrollbar-thumb:hover { background: var(--primary); }
+
+@media (max-width: 768px) {
+    .sidebar { position: absolute; left: -260px; height: 100%; }
+    .sidebar.active { left: 0; }
+    .menu-toggle { display: block; color: var(--primary); font-size: 24px; cursor: pointer; }
+    .form-grid-admin { grid-template-columns: 1fr; }
+}
